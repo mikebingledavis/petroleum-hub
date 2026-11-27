@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rockies Petroleum Engineering Hub</title><meta name="description" content="SPE section meetings, conferences, training and hearings for petroleum engineers in Wyoming, the Rockies and beyond. Part of Rocky Mountain Geologists."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="site.css"><script src="ticker.js" data-topic="petroleum" data-label="Oil &amp; gas news" data-accent="#5fb7ad" defer></script></head><body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span style="background:var(--c-conf)"></span><span style="background:var(--c-museum)"></span><span style="background:var(--c-talk)"></span></span>Rockies Petroleum Engineering Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">← Rocky Mountain Geologists</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="events.html">Events</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Wyoming, the Rockies &amp; beyond</p>
+    <h1>Rockies Petroleum Engineering Hub</h1>
+    <p class="lede">SPE section luncheons, conferences, short courses, webinars and commission hearings for petroleum engineers in Wyoming, across the Rockies and beyond, plus the sections, schools and agencies behind them.</p>
+  </header>
+
+  <section class="carousel" aria-roledescription="carousel" aria-label="Oil and gas operations in the Rockies and beyond">
+    <div class="stage" id="stage">
+      <button type="button" class="nav-btn back" id="prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="nav-btn fwd" id="nextbtn" aria-label="Next photo">›</button>
+    </div>
+    <div class="car-bar">
+      <div class="car-dots" id="dots" role="group" aria-label="Choose a photo"></div>
+      <button type="button" class="car-play" id="play" aria-pressed="false">Pause</button>
+    </div>
+  </section>
+
+  <section class="doors" aria-label="Sections">
+    <a class="door" href="events.html">
+      <span class="door-k">Calendars</span>
+      <span class="door-t">Events</span>
+      <p class="door-d" id="ev-d">SPE section meetings, conferences, training, webinars and hearings for the rest of 2026 and for 2027.</p>
+      <span class="door-go">See events →</span>
+    </a>
+    <a class="door" href="organizations.html">
+      <span class="door-k">Directory</span>
+      <span class="door-t">Organizations</span>
+      <p class="door-d">SPE sections, petroleum engineering schools, research institutes, regulators and industry groups across the Rockies and beyond.</p>
+      <span class="door-go">See organizations →</span>
+    </a>
+    <a class="door" href="calendar-2026.html#online">
+      <span class="door-k">From anywhere</span>
+      <span class="door-t">Watch online</span>
+      <p class="door-d" id="on-d">SPE webinars, distinguished lectures and virtual hearings, each with a link to register or join.</p>
+      <span class="door-go">See online events →</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">Coming up</h2>
+    <div class="next" id="next"></div>
+  </section>
+
+  <section aria-labelledby="cred-h">
+    <h2 id="cred-h">Photo credits</h2>
+    <ol class="credits" id="credits"></ol>
+  </section>
+
+  <footer class="site-foot">
+    <p>Compiled November 25, 2026 from organizers' websites, newsletters and local news. Check the organizer's page before you go; plans change.</p>
+  </footer>
+</main>
+
+<script src="data-2026.js"></script>
+<script src="data-2027.js"></script>
+<script src="photos.js"></script>
+<script>
+const PHOTOS = window.PHOTOS || [];
+
+(function carousel() {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const stage = document.getElementById("stage");
+  const dots = document.getElementById("dots");
+  const play = document.getElementById("play");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, paused = reduce;
+
+  PHOTOS.forEach((p, n) => {
+    const s = document.createElement("div");
+    s.className = "slide" + (n === 0 ? " on" : "");
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", (n + 1) + " of " + PHOTOS.length + ": " + p.place);
+    s.style.background = "linear-gradient(160deg," + p.tint[0] + "," + p.tint[1] + ")";
+    const lic = p.licenseUrl ? '<a href="' + esc(p.licenseUrl) + '" target="_blank" rel="noopener">' + esc(p.license) + '</a>' : esc(p.license);
+    const credit = p.file
+      ? '<p class="cap-credit">Photo: <a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.author) + '</a> · ' + lic + ' · Wikimedia Commons</p>'
+      : "";
+    s.innerHTML = (p.file ? '<img src="' + esc(p.file) + '" alt="' + esc(p.alt || p.place) + '"' + (n ? ' loading="lazy"' : "") + '>' : "") +
+      '<div class="cap"><p class="cap-place">' + esc(p.place) + '</p><p class="cap-geo">' + esc(p.geo) + '</p>' + credit + '</div>';
+    stage.insertBefore(s, document.getElementById("prev"));
+    const d = document.createElement("button");
+    d.type = "button"; d.className = "car-dot";
+    d.setAttribute("aria-label", "Show photo " + (n + 1) + ": " + p.place);
+    d.setAttribute("aria-current", n === 0 ? "true" : "false");
+    d.addEventListener("click", () => { go(n); restart(); });
+    dots.appendChild(d);
+  });
+  const slides = stage.querySelectorAll(".slide");
+
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    dots.querySelectorAll(".car-dot").forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!paused) timer = setInterval(() => go(i + 1), 7000);
+  }
+  function setPaused(v) {
+    paused = v;
+    play.textContent = paused ? "Play" : "Pause";
+    play.setAttribute("aria-pressed", paused ? "true" : "false");
+    restart();
+  }
+  document.getElementById("prev").addEventListener("click", () => { go(i - 1); restart(); });
+  document.getElementById("nextbtn").addEventListener("click", () => { go(i + 1); restart(); });
+  play.addEventListener("click", () => setPaused(!paused));
+  stage.addEventListener("mouseenter", () => clearInterval(timer));
+  stage.addEventListener("mouseleave", restart);
+  stage.addEventListener("focusin", () => clearInterval(timer));
+  stage.addEventListener("focusout", restart);
+  stage.tabIndex = 0;
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { go(i - 1); restart(); }
+    if (e.key === "ArrowRight") { go(i + 1); restart(); }
+  });
+  setPaused(paused);
+
+  const cred = document.getElementById("credits");
+  const credited = PHOTOS.filter(p => p.file);
+  cred.innerHTML = credited.length
+    ? credited.map(p => '<li>' + esc(p.place) + ': <a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.author) + '</a>, ' +
+        (p.licenseUrl ? '<a href="' + esc(p.licenseUrl) + '" target="_blank" rel="noopener">' + esc(p.license) + '</a>' : esc(p.license)) + ', via Wikimedia Commons</li>').join("")
+    : '<li>Photographs are being added. Each will be credited here with its photographer and license.</li>';
+})();
+
+(function comingUp() {
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const pad = n => String(n).padStart(2, "0");
+  const t = new Date();
+  const TODAY = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const all = [];
+  [2026, 2027].forEach(y => (window.GEO_DATA[y].events || []).forEach((e, idx) => all.push(Object.assign({ y, idx }, e))));
+  all.sort((a, b) => (a.date + (a.start || "99")).localeCompare(b.date + (b.start || "99")));
+  const up = all.filter(e => (e.end || e.date) >= TODAY);
+  const online = up.filter(e => e.format).length;
+  if (online) document.getElementById("on-d").textContent = online + " online and hybrid events ahead, including SPE webinars and virtual hearings, each with a link to register or join.";
+  document.getElementById("next").innerHTML = up.slice(0, 4).map(e => {
+    const [yy, mm, dd] = e.date.split("-").map(Number);
+    const d = new Date(yy, mm - 1, dd);
+    const when = e.date <= TODAY ? '<span class="today-pill">Today</span>' : DOW[d.getDay()] + " " + MON[mm - 1] + " " + dd;
+    return '<a class="next-item" href="calendar-' + e.y + '.html#e' + e.idx + '">' +
+      '<span class="next-when">' + when + (e.format ? " · " + esc(e.format) : "") + '</span>' +
+      '<span class="next-title">' + esc(e.title) + '</span>' +
+      '<span class="next-org">' + esc(e.org) + (e.city ? " · " + esc(e.city) : "") + '</span></a>';
+  }).join("") || '<p class="ev-note">See the <a href="events.html">events page</a> for what\'s next.</p>';
+})();
+</script>
+
+</body></html>

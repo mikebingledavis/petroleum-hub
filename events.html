@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events · Rockies Petroleum Engineering Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="petroleum" data-label="Oil &amp; gas news" data-accent="#5fb7ad" defer></script></head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span style="background:var(--c-conf)"></span><span style="background:var(--c-museum)"></span><span style="background:var(--c-talk)"></span></span>Rockies Petroleum Engineering Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">← Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Wyoming, the Rockies &amp; beyond</p>
+    <h1>Petroleum Engineering Events</h1>
+    <p class="lede">SPE section luncheons, conferences and workshops, short courses, webinars, socials and commission hearings across the Rockies and beyond. Pick a year.</p>
+  </header>
+
+  <section class="doors" aria-label="Calendars">
+    <a class="door" href="calendar-2026.html">
+      <span class="door-k" id="k2026">Nov 25 – Dec 31, 2026</span>
+      <span class="door-t">Rest of 2026</span>
+      <p class="door-d" id="d2026"></p>
+      <ul class="door-list" id="l2026"></ul>
+      <span class="door-go">Open the 2026 calendar →</span>
+    </a>
+    <a class="door" href="calendar-2027.html">
+      <span class="door-k">January – December 2027</span>
+      <span class="door-t">2027</span>
+      <p class="door-d" id="d2027"></p>
+      <ul class="door-list" id="l2027"></ul>
+      <span class="door-go">Open the 2027 calendar →</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="short-h">
+    <h2 id="short-h">Shortcuts</h2>
+    <div class="next">
+      <a class="next-item" href="calendar-2026.html#online"><span class="next-when">2026 · Virtual &amp; hybrid</span><span class="next-title">Watch online</span><span class="next-org">SPE webinars, distinguished lectures and virtual hearings with links to register or join.</span></a>
+      <a class="next-item" href="calendar-2026.html#wyoming"><span class="next-when">2026 · In state</span><span class="next-title">Wyoming only</span><span class="next-org">SPE Wyoming and Powder River Basin sections, EORI and WOGCC hearings.</span></a>
+      <a class="next-item" href="calendar-2027.html#region"><span class="next-when">2027 · Regional</span><span class="next-title">Across the Rockies</span><span class="next-org">SPE ATCE in Denver, Williston Basin and Rocky Mountain conferences, and section meetings.</span></a>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <p>Compiled November 25, 2026 from organizers' websites, newsletters and local news. All times are Mountain Time unless an event says otherwise. Check the organizer's page before you go; plans change.</p>
+  </footer>
+</main>
+
+<script src="data-2026.js"></script>
+<script src="data-2027.js"></script>
+<script>
+(function () {
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const pad = n => String(n).padStart(2, "0");
+  const t = new Date();
+  const TODAY = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function upcoming(y, n) {
+    const d = window.GEO_DATA[y];
+    return d.events.map((e, i) => Object.assign({ i }, e))
+      .sort((a, b) => (a.date + (a.start || "99")).localeCompare(b.date + (b.start || "99")))
+      .filter(e => (e.end || e.date) >= TODAY).slice(0, n);
+  }
+  function list(y, el) {
+    const items = upcoming(y, 3);
+    el.innerHTML = items.map(e => {
+      const m = Number(e.date.slice(5, 7)) - 1, d = Number(e.date.slice(8, 10));
+      return '<li><span class="when">' + MON[m] + " " + d + '</span><span>' + esc(e.title) + '</span></li>';
+    }).join("");
+  }
+  const d26 = window.GEO_DATA[2026], d27 = window.GEO_DATA[2027];
+  const left26 = d26.events.filter(e => (e.end || e.date) >= TODAY).length;
+  const online26 = d26.events.filter(e => e.format && (e.end || e.date) >= TODAY).length;
+  document.getElementById("d2026").textContent = TODAY > d26.end
+    ? "This calendar covered the end of 2026."
+    : left26 + " events still ahead, " + online26 + " of them online or hybrid.";
+  document.getElementById("d2027").textContent = d27.events.length + " events with dates so far, plus " + (d27.expected || []).length + " annual events waiting on dates.";
+  list(2026, document.getElementById("l2026"));
+  list(2027, document.getElementById("l2027"));
+})();
+</script>
+</body>
+</html>

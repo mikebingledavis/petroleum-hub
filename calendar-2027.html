@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 · Rockies Petroleum Engineering Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="petroleum" data-label="Oil &amp; gas news" data-accent="#5fb7ad" defer></script></head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span style="background:var(--c-conf)"></span><span style="background:var(--c-museum)"></span><span style="background:var(--c-talk)"></span></span>Rockies Petroleum Engineering Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">← Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <header>
+    <p class="crumbs"><a href="events.html">Events</a> / 2027</p>
+    <p class="eyebrow">Wyoming, the Rockies &amp; beyond · January – December 2027</p>
+    <h1>2027 Events</h1>
+    <p class="lede">Conferences, section meetings, training and webinars announced so far for 2027, including SPE ATCE in Denver, plus the annual events whose dates are still to come.</p>
+    <div class="strata" aria-hidden="true">
+      <div class="strata-bar" id="strata"></div>
+      <div class="strata-cap" id="strata-cap"></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">Next up</h2>
+    <div class="next" id="next"></div>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="filter-row">
+      <span class="filter-label">Where</span>
+      <div class="seg" role="group" aria-label="Region">
+        <button type="button" id="r-all" data-region="all" aria-pressed="true">All</button>
+        <button type="button" id="r-wy" data-region="WY" aria-pressed="false">Wyoming</button>
+        <button type="button" id="r-rm" data-region="RM" aria-pressed="false">Rest of region</button>
+        <button type="button" id="r-nat" data-region="NAT" aria-pressed="false">Beyond the Rockies &amp; online</button>
+      </div>
+    </div>
+    <div class="filter-row" id="chips">
+      <span class="filter-label">Type</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Search</span>
+      <input class="search" id="q" type="search" placeholder="SPE section, basin, town, CO2…" aria-label="Search events">
+    </div>
+    <div class="result-line"><span id="count"></span><button type="button" class="linkbtn" id="reset" hidden>Clear filters</button></div>
+  </section>
+
+  <section aria-labelledby="glance-h">
+    <h2 id="glance-h">At a glance</h2>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="agenda" aria-label="Agenda" id="agenda"></section>
+
+  <section id="expected-section" aria-labelledby="exp-h" hidden>
+    <h2 id="exp-h">On the radar: dates not announced yet</h2>
+    <p class="ev-note" style="margin-bottom:12px">Annual events that usually happen in 2027. Each links to the organizer, and moves onto the calendar above once a date is posted.</p>
+    <div class="radar" id="expected"></div>
+  </section>
+
+  <section class="notes" aria-label="More to know">
+    <div>
+      <h2>Every week or month</h2>
+      <ul id="weekly"></ul>
+    </div>
+    <div id="pending-wrap">
+      <h2>Dates not posted yet</h2>
+      <ul id="pending"></ul>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <p>Compiled November 25, 2026 from organizers' websites, newsletters and local news. All times are Mountain Time unless an event says otherwise. Events tagged “Recurring” use the group's published meeting pattern, and hearing and conference dates can shift, so check with the host before you go.</p>
+    <p>“Register” and “Join” links go to the organizer's online sign-up. “Add to Google Calendar” opens a pre-filled event you can save to your own calendar.</p>
+  </footer>
+</main>
+<script src="data-2027.js"></script>
+<script>window.CAL_YEAR = 2027;</script>
+<script src="calendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Organizations · Rockies Petroleum Engineering Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="petroleum" data-label="Oil &amp; gas news" data-accent="#5fb7ad" defer></script></head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span style="background:var(--c-conf)"></span><span style="background:var(--c-museum)"></span><span style="background:var(--c-talk)"></span></span>Rockies Petroleum Engineering Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">← Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="organizations.html" aria-current="page">Organizations</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Wyoming, the Rockies &amp; beyond</p>
+    <h1>Organizations</h1>
+    <p class="lede">SPE sections, petroleum engineering schools, research institutes, regulators and industry groups, each with a link to its website. Wyoming first, then the Rockies and beyond.</p>
+  </header>
+
+  <section class="filters" aria-label="Find an organization">
+    <div class="filter-row">
+      <span class="filter-label">Search</span>
+      <input class="search" id="q" type="search" placeholder="Name, town, SPE, EOR…" aria-label="Search organizations">
+    </div>
+    <div class="result-line"><span id="count"></span></div>
+  </section>
+
+  <div id="groups" style="display:grid;gap:36px"></div>
+
+  <footer class="site-foot">
+    <p>Links checked November 25, 2026.</p>
+  </footer>
+</main>
+
+<script src="orgs.js"></script>
+<script>
+(function () {
+const GROUPS = window.ORG_GROUPS || [];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const host = u => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+const total = GROUPS.reduce((n, g) => n + g.orgs.length, 0);
+
+function render(q) {
+  let shown = 0;
+  const html = GROUPS.map(g => {
+    const orgs = g.orgs.filter(o => !q || q.split(/\s+/).every(w => (o.n + " " + o.c + " " + o.d + " " + g.name).toLowerCase().includes(w)));
+    shown += orgs.length;
+    if (!orgs.length) return "";
+    return '<section class="org-group"><h2>' + esc(g.name) + ' <span class="n">' + orgs.length + '</span></h2>' +
+      orgs.map(o =>
+        '<div class="org"><p class="org-name"><a href="' + esc(o.u) + '" target="_blank" rel="noopener">' + esc(o.n) + ' ↗</a></p>' +
+        '<span class="org-city">' + esc(o.c) + '</span>' +
+        '<p class="org-desc">' + esc(o.d) + '</p>' +
+        '<span class="org-link ev-where">' + esc(host(o.u)) + '</span></div>'
+      ).join("") + '</section>';
+  }).join("");
+  document.getElementById("groups").innerHTML = html || '<p class="empty">No organizations match that search.</p>';
+  document.getElementById("count").textContent = q ? "Showing " + shown + " of " + total + " organizations" : total + " organizations";
+}
+document.getElementById("q").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+render("");
+})();
+</script>
+</body>
+</html>
