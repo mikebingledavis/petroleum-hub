@@ -314,3 +314,19 @@ h2 {
 /* link back to rockymountaingeologist.com home */
 .topnav a.rmg-back{font-weight:600;opacity:.85}
 .topnav a.rmg-back:hover{opacity:1}
+
+/* Subscribe to the monthly digest on rockymountaingeologist.com */
+.topnav a.nav-subscribe{margin-left:6px;font-weight:700;border-radius:999px;padding-left:14px;padding-right:14px;white-space:nowrap}
+.digest-cta{margin:40px 0 8px;padding:28px 28px;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.digest-cta > div{max-width:62ch;min-width:0}
+.digest-cta .digest-k{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.digest-cta h2{margin:0 0 8px}
+.digest-cta p{margin:0}
+.digest-cta .digest-btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
+.digest-cta .digest-btn:focus-visible,.topnav a.nav-subscribe:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.topnav a.nav-subscribe,.topnav a.nav-subscribe:hover{background:var(--accent);color:#fff}
+.topnav a.nav-subscribe:hover{filter:brightness(1.12)}
+.digest-cta{background:var(--accent-soft);border:1px solid var(--line)}
+.digest-cta .digest-k{color:var(--accent)}
+.digest-cta .digest-btn{background:var(--accent);color:#fff}
+.digest-cta .digest-btn:hover{filter:brightness(1.12);color:#fff}
