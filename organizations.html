@@ -65,6 +65,7 @@ function render(q) {
         '<div class="org"><p class="org-name"><a href="' + esc(o.u) + '" target="_blank" rel="noopener">' + esc(o.n) + ' ↗</a></p>' +
         '<span class="org-city">' + esc(o.c) + '</span>' +
         '<p class="org-desc">' + esc(o.d) + '</p>' +
+        (o.x ? '<p class="org-desc org-more"><a href="' + esc(o.x.u) + '" target="_blank" rel="noopener">' + esc(o.x.t) + ' ↗</a></p>' : '') +
         '<span class="org-link ev-where">' + esc(host(o.u)) + '</span></div>'
       ).join("") + '</section>';
   }).join("");

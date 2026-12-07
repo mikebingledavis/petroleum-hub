@@ -52,7 +52,7 @@ window.ORG_GROUPS = [
     { n:"New Mexico Board of Licensure for Professional Engineers & Professional Surveyors", u:"https://www.sblpes.state.nm.us/", c:"Santa Fe", d:"Licenses professional engineers in New Mexico, with application, renewal and continuing education requirements." }
   ]},
   { name: "Industry associations", orgs: [
-    { n:"Petroleum Association of Wyoming (PAW)", u:"https://pawyo.org/", c:"Casper", d:"Wyoming's statewide oil and gas trade association, representing producers and service companies before the Legislature and regulators." },
+    { n:"Petroleum Association of Wyoming (PAW)", u:"https://pawyo.org/", x:{ u:"https://pawyo.org/issues/", t:"Where PAW stands: EOR & CCUS, public lands, flaring, taxes and more" }, c:"Casper", d:"Wyoming's statewide oil and gas trade association, representing producers and service companies before the Legislature and regulators." },
     { n:"Colorado Oil & Gas Association (COGA)", u:"https://www.coga.org/", c:"Denver", d:"Colorado's oil and natural gas trade association, providing industry advocacy, member committees, events and education." },
     { n:"Western Energy Alliance", u:"https://www.westernenergyalliance.org/", c:"Denver", d:"Regional trade group for independent producers in the Mountain West, focused on federal lands, leasing and permitting policy." },
     { n:"Utah Petroleum Association (UPA)", u:"https://utahpetroleum.org/", c:"Salt Lake City", d:"Statewide trade association for Utah's upstream and downstream oil and gas companies, known for its safety awards and the voluntary Latch the Hatch emissions program." },
