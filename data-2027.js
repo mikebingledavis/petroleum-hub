@@ -112,6 +112,7 @@ window.GEO_DATA[2027] = {
     { title:"Colorado ECMC hearings", url:"https://ecmc.colorado.gov/hearings/attend-the-upcoming-hearing", detail:"Usually Wednesdays in Denver; agendas posted about a week ahead on the ECMC hearings calendar." },
     { title:"North Dakota oil & gas hearings", url:"https://www.dmr.nd.gov/oilgas/docketindex.asp", detail:"Monthly Wednesday and Thursday dockets in Bismarck (9 AM Central). The 2027 hearing schedule is linked from the docket index." },
     { title:"Section luncheons & lectures", url:"https://www.spe.org/dl/current-distinguished-lecturers/", detail:"SPE Denver holds monthly lunch meetings; the SPE Wyoming Petroleum Section holds Friday lunch talks in Casper (RSVP via the WGA office). The 2026–27 SPE Distinguished Lecturers tour sections through May 2027. AADE Rocky Mountain posts quarterly tech talks for members at aaderockies.org." },
+    { title:"SPE Powder River Basin Section meetings", url:"https://spepowderriverbasin.squarespace.com/events", detail:"Monthly speaker meetings on the second Tuesday at the Best Western Tower West in Gillette, held through the winter except December; no charge, dinner and drinks included. Start time and speakers aren't posted; contact speprb@gmail.com." },
     { title:"Webinars", url:"https://www.eoriwyoming.org/events", detail:"EORI's EOR Insights series (free, roughly quarterly), the SPE/IOGCC regulator webinar series (Wednesdays, every one to two months) and SPE technical-section webinars on SPE Connect." }
   ],
   pending: []
