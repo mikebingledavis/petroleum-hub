@@ -9,7 +9,8 @@ import { openPages } from "./browser.mjs";
 const WARN_ONLY = process.argv.includes("--warn");
 /* "Add to Google Calendar" links, which the pages build themselves. */
 const SKIP = [/^https:\/\/calendar\.google\.com\/calendar\/render/];
-const AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+/* Says plainly what it is; some sites refuse robots, and that is their choice. */
+const AGENT = "Mozilla/5.0 (compatible; site-link-check/1.0)";
 const GONE = new Set([404, 410]);
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
