@@ -16,8 +16,9 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
 const links = new Map();
 for (const [name, page] of Object.entries(await openPages())) {
-  for (const { href, text } of page.links) {
-    if (!/^https?:\/\//.test(href || "") || SKIP.some(s => s.test(href))) continue;
+  for (const { href, text, past } of page.links) {
+    /* Organizers often take pages down once an event is over. */
+    if (past || !/^https?:\/\//.test(href || "") || SKIP.some(s => s.test(href))) continue;
     const url = href.split("#")[0];
     if (!links.has(url)) links.set(url, { url, text, pages: new Set() });
     links.get(url).pages.add(name);

@@ -79,7 +79,7 @@ export async function openPages() {
         return {
           ids,
           repeatedIds: [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))],
-          links: [...document.querySelectorAll("a")].map(a => ({ href: a.getAttribute("href"), text: a.textContent.replace(/\s+/g, " ").trim().slice(0, 60) })),
+          links: [...document.querySelectorAll("a")].map(a => ({ href: a.getAttribute("href"), text: a.textContent.replace(/\s+/g, " ").trim().slice(0, 60), past: !!a.closest(".ev.past") })),
           images: [...document.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), alt: i.getAttribute("alt") })),
           calendars: window.GEO_DATA || window.CYBER_DATA || null,
           paleo: window.PALEO || null
